@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en" data-theme="paper" data-pair="slab-serif">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="/favicon.ico" />
+<title>1,156 schools closed last year. The country has more schools than it did in 2019. — Clean Data for All</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;700;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Archivo:wght@400;500;700;900&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --ink:#141210;
+    --paper:#F4EFE6;
+    --rule: rgba(20,18,16,.18);
+    --rule-soft: rgba(20,18,16,.10);
+    --muted: rgba(20,18,16,.62);
+    --display: 'Roboto Slab', serif;
+    --body: 'Fraunces', Georgia, serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  html[data-theme="paper"]{ --ink:#141210; --paper:#F4EFE6; --rule:rgba(20,18,16,.18); --rule-soft:rgba(20,18,16,.10); --muted:rgba(20,18,16,.62); }
+  html[data-theme="poster"]{ --ink:#EDE6D8; --paper:#171413; --rule:rgba(237,230,216,.22); --rule-soft:rgba(237,230,216,.10); --muted:rgba(237,230,216,.6); }
+  html[data-theme="zine"]{ --ink:#0A0908; --paper:#EFEBDF; --rule:rgba(10,9,8,.35); --rule-soft:rgba(10,9,8,.18); --muted:rgba(10,9,8,.68); }
+
+  html[data-pair="slab-serif"]{ --display:'Roboto Slab', serif; --body:'Fraunces', Georgia, serif; --mono:'JetBrains Mono', monospace; }
+  html[data-pair="grotesk-serif"]{ --display:'Archivo', sans-serif; --body:'Fraunces', Georgia, serif; --mono:'IBM Plex Mono', monospace; }
+  html[data-pair="slab-mono"]{ --display:'Roboto Slab', serif; --body:'IBM Plex Mono', monospace; --mono:'IBM Plex Mono', monospace; }
+  html[data-pair="display-serif"]{ --display:'Instrument Serif', serif; --body:'Fraunces', Georgia, serif; --mono:'JetBrains Mono', monospace; }
+
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; background: var(--paper); color: var(--ink); }
+  body{ font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; font-feature-settings: "ss01","ss02","onum"; }
+  a{ color: inherit; }
+  ::selection{ background: var(--ink); color: var(--paper); }
+
+  body::before{
+    content:""; position: fixed; inset:0; pointer-events:none; z-index: 1;
+    background-image:
+      radial-gradient(rgba(20,18,16,.045) 1px, transparent 1px),
+      radial-gradient(rgba(20,18,16,.03) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+    mix-blend-mode: multiply;
+    opacity: .7;
+  }
+  html[data-theme="poster"] body::before{
+    background-image:
+      radial-gradient(rgba(237,230,216,.04) 1px, transparent 1px),
+      radial-gradient(rgba(237,230,216,.025) 1px, transparent 1px);
+    mix-blend-mode: screen;
+  }
+
+  #root{ position: relative; z-index: 2; }
+
+  /* Post body typography */
+  .post-body p { margin: 0 0 1.5em; font-size: 19px; line-height: 1.65; max-width: 68ch; }
+  .post-body h2 { font-family: var(--display); font-weight: 900; font-size: clamp(24px, 2.5vw, 34px); line-height: 1.05; margin: 2em 0 0.5em; letter-spacing: -0.01em; }
+  .post-body h3 { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2vw, 26px); line-height: 1.1; margin: 1.8em 0 0.4em; }
+  .post-body ul, .post-body ol { margin: 0 0 1.5em; padding-left: 1.4em; font-size: 19px; line-height: 1.65; max-width: 68ch; }
+  .post-body li { margin-bottom: 0.4em; }
+  .post-body blockquote { margin: 2em 0; padding: 0 0 0 24px; border-left: 3px solid var(--ink); font-style: italic; font-size: 20px; line-height: 1.6; max-width: 60ch; color: var(--ink); }
+  .post-body blockquote cite { display: block; margin-top: 0.75em; font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .post-body hr { border: 0; border-top: 1px solid var(--rule); margin: 3em 0; }
+  .post-body a { border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .post-body a:hover { border-bottom-color: var(--ink); }
+  .post-body figure { margin: 2.5em 0; }
+  .post-body figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+  .post-body .callout { border: 1px solid var(--ink); padding: 24px 28px; margin: 2.5em 0; max-width: 68ch; }
+  .post-body .callout-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .post-body code { font-family: var(--mono); font-size: 0.88em; background: var(--rule-soft); padding: 2px 5px; }
+  .post-body pre { font-family: var(--mono); font-size: 13px; line-height: 1.6; background: var(--rule-soft); padding: 20px 24px; overflow-x: auto; margin: 2em 0; }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y08F73FJN5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y08F73FJN5');
+</script>
+</head>
+<body>
+  <div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+
+// ==================== TEMPLATE DATA — update for each post ====================
+const POST = {
+  kind:    'Data Study',
+  number:  '221',
+  date:    'December 1, 2026',
+  readTime: '3 min',
+  title:   '1,156 schools closed last year. The country has more schools than it did in 2019.',
+  dek:     'AP and Hechinger counted 1,156 school closures, the most since the pandemic. A Stanford paper built on the same federal directory finds 143 more schools operating than in fall 2019. Or 357 more. Or 273 fewer.',
+  byline:  'T.J. Müehleman',
+};
+const CHART1 = 'https://quickchart.io/chart?c=%7B%22type%22%3A%22bar%22%2C%22data%22%3A%7B%22labels%22%3A%5B%22As+published+%28with+imputations%29%22%2C%22Raw+CCD+%28no+imputations%29%22%2C%22Without+fully+virtual+schools%22%5D%2C%22datasets%22%3A%5B%7B%22data%22%3A%5B143%2C357%2C-273%5D%2C%22backgroundColor%22%3A%5B%22%23141210%22%2C%22%23777%22%2C%22%23bbb%22%5D%2C%22barPercentage%22%3A0.5%2C%22categoryPercentage%22%3A0.7%7D%5D%7D%2C%22options%22%3A%7B%22title%22%3A%7B%22display%22%3Atrue%2C%22text%22%3A%22Change+in+U.S.+public+schools+operating%2C+fall+2019+to+fall+2024%3A+three+answers%22%2C%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A16%7D%2C%22legend%22%3A%7B%22display%22%3Afalse%7D%2C%22layout%22%3A%7B%22padding%22%3A%7B%22top%22%3A10%7D%7D%2C%22scales%22%3A%7B%22yAxes%22%3A%5B%7B%22id%22%3A%22a%22%2C%22ticks%22%3A%7B%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A14%2C%22min%22%3A-400%2C%22max%22%3A500%7D%2C%22gridLines%22%3A%7B%22color%22%3A%22rgba%2820%2C18%2C16%2C0.10%29%22%2C%22zeroLineColor%22%3A%22rgba%2820%2C18%2C16%2C0.30%29%22%7D%2C%22scaleLabel%22%3A%7B%22display%22%3Atrue%2C%22labelString%22%3A%22Net+change+in+schools%22%2C%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A14%7D%7D%5D%2C%22xAxes%22%3A%5B%7B%22id%22%3A%22c%22%2C%22ticks%22%3A%7B%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A13%7D%2C%22gridLines%22%3A%7B%22display%22%3Afalse%7D%7D%5D%7D%2C%22plugins%22%3A%7B%22datalabels%22%3A%7B%22color%22%3A%22%23141210%22%2C%22anchor%22%3A%22end%22%2C%22align%22%3A%22end%22%2C%22font%22%3A%7B%22size%22%3A15%7D%7D%7D%7D%7D&v=2.9.4&w=900&h=480&bkg=transparent&devicePixelRatio=2';
+const CHART2 = 'https://quickchart.io/chart?c=%7B%22type%22%3A%22bar%22%2C%22data%22%3A%7B%22labels%22%3A%5B%2210-11%22%2C%2211-12%22%2C%2212-13%22%2C%2213-14%22%2C%2214-15%22%2C%2215-16%22%2C%2216-17%22%2C%2217-18%22%2C%2218-19%22%2C%2219-20%22%2C%2220-21%22%2C%2221-22%22%5D%2C%22datasets%22%3A%5B%7B%22data%22%3A%5B1741%2C1692%2C1394%2C1644%2C1336%2C1070%2C1068%2C1310%2C1122%2C1130%2C865%2C755%5D%2C%22backgroundColor%22%3A%5B%22%23777%22%2C%22%23777%22%2C%22%23777%22%2C%22%23777%22%2C%22%23777%22%2C%22%23777%22%2C%22%23777%22%2C%22%23777%22%2C%22%23777%22%2C%22%23777%22%2C%22%23141210%22%2C%22%23141210%22%5D%2C%22barPercentage%22%3A0.7%2C%22categoryPercentage%22%3A0.8%7D%5D%7D%2C%22options%22%3A%7B%22title%22%3A%7B%22display%22%3Atrue%2C%22text%22%3A%22Public+schools+closed+per+year%2C+NCES+Table+216.95.+The+series+ends+here.%22%2C%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A16%7D%2C%22legend%22%3A%7B%22display%22%3Afalse%7D%2C%22layout%22%3A%7B%22padding%22%3A%7B%22top%22%3A10%7D%7D%2C%22scales%22%3A%7B%22yAxes%22%3A%5B%7B%22id%22%3A%22a%22%2C%22ticks%22%3A%7B%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A14%2C%22beginAtZero%22%3Atrue%2C%22max%22%3A2000%7D%2C%22gridLines%22%3A%7B%22color%22%3A%22rgba%2820%2C18%2C16%2C0.10%29%22%2C%22zeroLineColor%22%3A%22rgba%2820%2C18%2C16%2C0.30%29%22%7D%2C%22scaleLabel%22%3A%7B%22display%22%3Atrue%2C%22labelString%22%3A%22Closed+schools%22%2C%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A14%7D%7D%5D%2C%22xAxes%22%3A%5B%7B%22id%22%3A%22c%22%2C%22ticks%22%3A%7B%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A13%7D%2C%22gridLines%22%3A%7B%22display%22%3Afalse%7D%2C%22scaleLabel%22%3A%7B%22display%22%3Atrue%2C%22labelString%22%3A%22School+year.+Last+published+year+is+2021-22.%22%2C%22fontColor%22%3A%22%23141210%22%2C%22fontSize%22%3A14%7D%7D%5D%7D%2C%22plugins%22%3A%7B%22datalabels%22%3A%7B%22color%22%3A%22%23141210%22%2C%22anchor%22%3A%22end%22%2C%22align%22%3A%22end%22%2C%22font%22%3A%7B%22size%22%3A12%7D%7D%7D%7D%7D&v=2.9.4&w=900&h=480&bkg=transparent&devicePixelRatio=2';
+// =============================================================================
+
+// ==================== Shared primitives ====================
+const Rule = ({ double, style }) => (
+  double
+    ? <div style={{ borderTop:'1px solid var(--ink)', borderBottom:'1px solid var(--ink)', height:6, margin:0, ...style }} />
+    : <hr style={{ height:1, background:'var(--rule)', border:0, margin:0, ...style }} />
+);
+
+const Small = ({ children, style }) => (
+  <span style={{ fontFamily:'var(--mono)', fontSize:11, letterSpacing:'0.14em', textTransform:'uppercase', fontWeight:500, ...style }}>
+    {children}
+  </span>
+);
+
+const Container = ({ children, style }) => (
+  <div style={{ maxWidth:1240, margin:'0 auto', padding:'0 clamp(24px, 5vw, 72px)', ...style }}>
+    {children}
+  </div>
+);
+
+const Prose = ({ children, style }) => (
+  <div style={{ maxWidth:760, margin:'0 auto', ...style }}>
+    {children}
+  </div>
+);
+
+// ==================== Top bar ====================
+const TopBar = () => (
+  <div style={{ borderBottom:'1px solid var(--rule)', fontFamily:'var(--mono)', fontSize:11, letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)' }}>
+    <Container>
+      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', padding:'14px 0', gap:16, flexWrap:'wrap' }}>
+        <div style={{ display:'flex', gap:20 }}>
+          <span>{POST.date}</span>
+        </div>
+        <div style={{ display:'flex', gap:20 }}>
+          <a href="../index.html" style={{ textDecoration:'none' }}>← All dispatches</a>
+          <a href="../index.html#about" style={{ textDecoration:'none' }}>About</a>
+        </div>
+      </div>
+    </Container>
+  </div>
+);
+
+// ==================== Post header ====================
+const PostHeader = () => (
+  <Container>
+    <div style={{ padding:'48px 0 40px' }}>
+      {/* Wordmark */}
+      <div style={{ marginBottom:32 }}>
+        <a href="../index.html" style={{ textDecoration:'none' }}>
+          <div style={{ fontFamily:'var(--display)', fontWeight:900, fontSize:'clamp(28px, 4vw, 48px)', lineHeight:0.9, letterSpacing:'-0.02em', textTransform:'uppercase' }}>
+            Clean Data For All
+          </div>
+        </a>
+      </div>
+
+      <Rule double />
+
+      {/* Meta row */}
+      <div style={{ display:'flex', gap:24, padding:'16px 0', flexWrap:'wrap', alignItems:'center' }}>
+        <Small>№ {POST.number}</Small>
+        <span style={{ opacity:.4, fontFamily:'var(--mono)', fontSize:11 }}>·</span>
+        <Small>{POST.kind}</Small>
+        <span style={{ opacity:.4, fontFamily:'var(--mono)', fontSize:11 }}>·</span>
+        <Small style={{ color:'var(--muted)' }}>{POST.date}</Small>
+        <span style={{ opacity:.4, fontFamily:'var(--mono)', fontSize:11 }}>·</span>
+        <Small style={{ color:'var(--muted)' }}>{POST.readTime} read</Small>
+      </div>
+
+      <Rule />
+
+      {/* Title + dek */}
+      <div style={{ maxWidth:900, paddingTop:32 }}>
+        <h1 style={{ fontFamily:'var(--display)', fontWeight:900, fontSize:'clamp(38px, 6vw, 82px)', lineHeight:0.95, margin:'0 0 24px', letterSpacing:'-0.015em', textWrap:'balance' }}>
+          {POST.title}
+        </h1>
+        <p style={{ fontSize:'clamp(18px, 2vw, 24px)', lineHeight:1.45, margin:'0 0 24px', maxWidth:'54ch', textWrap:'pretty', color:'var(--ink)' }}>
+          {POST.dek}
+        </p>
+        <div style={{ display:'flex', alignItems:'center', gap:16 }}>
+          <Small style={{ color:'var(--muted)' }}>By {POST.byline}</Small>
+        </div>
+      </div>
+    </div>
+  </Container>
+);
+
+// ==================== Optional hero visual ====================
+// Remove this block if the post doesn't have a lead visual.
+const PostHero = () => (
+  <Container>
+    <figure style={{ maxWidth:900, margin:'0 auto 56px' }}>
+      <img src={CHART1} alt="Bar chart of the net change in U.S. public schools operating between fall 2019 and fall 2024, three ways: plus 143 as published with imputations, plus 357 using raw CCD values, minus 273 with fully virtual schools removed." style={{ width:'100%', height:'auto', display:'block' }} />
+      <figcaption style={{ fontFamily:'var(--mono)', fontSize:11, letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--muted)', marginTop:10 }}>
+        Source: <a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">Dee and Pyne, “Empty Desks,” EdWorkingPaper 26-1624</a>, Table A5. Each bar is fall 2024 minus fall 2019: 89,486 − 89,343 = 143; 89,433 − 89,076 = 357; 88,530 − 88,803 = −273. The subtraction is mine.
+      </figcaption>
+    </figure>
+  </Container>
+);
+
+// ==================== Post body ====================
+// Write the article inside the <article> tag below.
+// Available helper components:
+//   <H2>Section heading</H2>
+//   <H3>Sub-heading</H3>
+//   <P>Paragraph text.</P>
+//   <UL items={['Item one', 'Item two']} />
+//   <OL items={['First', 'Second']} />
+//   <BQ cite="Source name">Blockquote text.</BQ>
+//   <Callout label="Note">Callout box text.</Callout>
+//   <Divider />  (section break)
+//   <Fig caption="Caption text."><img src="..." /></Fig>
+const H2 = ({ children }) => <h2>{children}</h2>;
+const H3 = ({ children }) => <h3>{children}</h3>;
+const P  = ({ children }) => <p>{children}</p>;
+const UL = ({ items }) => <ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul>;
+const OL = ({ items }) => <ol>{items.map((x,i)=><li key={i}>{x}</li>)}</ol>;
+const BQ = ({ children, cite }) => <blockquote>{children}{cite && <cite>— {cite}</cite>}</blockquote>;
+const Callout = ({ label='Note', children }) => (
+  <div className="callout"><div className="callout-label">{label}</div>{children}</div>
+);
+const Divider = () => <hr />;
+const Fig = ({ caption, children }) => <figure>{children}{caption && <figcaption>{caption}</figcaption>}</figure>;
+
+const PostBody = () => (
+  <Container>
+    <Prose>
+      <article className="post-body">
+        <P>
+          On November 10 the AP, the Hechinger Report and Stanford’s Big Local News dropped a big school closure series. The number that traveled: <a href="https://hechingerreport.org/takeaways-from-our-report-on-school-closures-in-the-us/" target="_blank" rel="noopener">1,156 schools closed during the last academic year, the highest number since the pandemic</a>.
+        </P>
+
+        <P>
+          The day before, two other Stanford researchers (Thomas Dee and Jaymes Pyne) <a href="https://siepr.stanford.edu/news/despite-falling-enrollment-public-schools-havent-downsized-according-stanford-research" target="_blank" rel="noopener">released a working paper</a> built on the federal directory of schools. Their number: between fall 2019 and fall 2024 the country picked up <a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">an additional 143 schools, or 0.2 percent</a>.
+        </P>
+
+        <P>
+          Closures at a post-pandemic high. More schools than before the pandemic. Same week, same campus, and I’m pretty sure both are right. That’s the annoying part.
+        </P>
+
+        <H2>Closed is a gross number. Open is a net one.</H2>
+
+        <P>
+          A closure count only counts exits. Dee and Pyne count what’s operating, which means every school that opened gets subtracted back out. Over those five years <a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">3.2 percent of schools closed</a>, and the total still went up.
+        </P>
+
+        <P>
+          How? Traditional public schools <a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">fell by 302</a>. Charter and other non-traditional schools <a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">rose by 445</a>. That’s your 143 (445 − 302). So “the number of schools didn’t change” isn’t a story about nothing happening. It’s a swap.
+        </P>
+
+        <P>
+          And it’s concentrated. <a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">81.8 percent of districts</a> ran exactly as many schools at the end as at the start. Only 9.4 percent ran fewer. Just 52 districts lost more than five, and you’ve heard of them: Chicago went from 651 to 621, Los Angeles from 695 to 669.
+        </P>
+
+        <H2>Now pick your 143</H2>
+
+        <P>
+          Here’s the part I love. Go to the appendix, <a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">Table A5</a>, where the authors show their work three ways.
+        </P>
+
+        <UL items={[
+          <>With their imputations, which is the published version: 89,343 schools in fall 2019, 89,486 in fall 2024. Up 143.</>,
+          <>Raw federal values, no imputations: 89,076 to 89,433. Up 357.</>,
+          <>Imputations in, fully virtual schools out: 88,803 to 88,530. Down 273.</>,
+        ]} />
+
+        <P>
+          Read the last one again. Count only the schools that have a building and America <em>lost</em> 273 of them. Count the ones that are a login and it gained 143. The sign of the national answer depends on whether you think a school needs a front door.
+        </P>
+
+        <P>
+          The imputations aren’t sloppiness either. The federal file had <a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">13,078 school-year records</a> where a school was flagged as operating and reported zero students (7,041) or no number at all (6,037). To count as operating in this paper you need an open status <em>and</em> kids. And if a school simply stops showing up in the file, the authors call it closed the year after. Somebody has to decide that stuff. To their credit, they printed all three answers.
+        </P>
+
+        <H2>And the 1,156?</H2>
+
+        <P>
+          I can’t tell you which school year it is. “Last academic year” is all the stories say. They don’t name the federal file, or what counted as closed, or whether anything opened.
+        </P>
+
+        <P>
+          The government’s own count won’t help. I wrote about this <a href="last-nces-closure-count-ends-2022.html">back in August</a> and it hasn’t moved: <a href="https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp" target="_blank" rel="noopener">NCES Table 216.95</a> still ends at 2021–22, and the <a href="https://nces.ed.gov/fastfacts/display.asp?id=619" target="_blank" rel="noopener">Fast Facts page</a> still cites it as retrieved October 3, 2023.
+        </P>
+
+        <Fig caption={<>Source: <a href="https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp" target="_blank" rel="noopener">NCES Digest of Education Statistics, Table 216.95</a>, closed public schools by school year, 2010–11 through 2021–22. Dark bars are the two pandemic-era years. No later year has been published.</>}>
+          <img src={CHART2} alt="Bar chart of closed public schools per school year from NCES Table 216.95: 1,741 in 2010-11, 1,692, 1,394, 1,644, 1,336, 1,070, 1,068, 1,310, 1,122, 1,130 in 2019-20, then 865 in 2020-21 and 755 in 2021-22." style={{ width:'100%', height:'auto', display:'block' }} />
+        </Fig>
+
+        <P>
+          Every year from 2010–11 through 2019–20 came in over 1,000. If 1,156 was counted the way NCES counts (and I can’t confirm that it was), it would sit below six of those ten years. Highest since the pandemic, sure. The pandemic years were the two lowest on the table.
+        </P>
+
+        <Divider />
+
+        <P>
+          So. Closures are up. The number of schools is up. The number of schools is also down, if you’re picky about buildings. One federal directory, two Stanford shops, one week.
+        </P>
+
+        <P>
+          The file is fine. It’s the word <em>school</em> that nobody’s agreed on.
+        </P>
+
+        <H3>Sources</H3>
+
+        <UL items={[
+          <><a href="https://hechingerreport.org/takeaways-from-our-report-on-school-closures-in-the-us/" target="_blank" rel="noopener">Hechinger Report / AP / Big Local News, “Takeaways from our report on school closures in the US,” Nov. 10, 2026</a></>,
+          <><a href="https://edworkingpapers.com/ai26-1624" target="_blank" rel="noopener">Dee and Pyne, “Empty Desks: Schools and Staffing after the Pandemic,” EdWorkingPaper 26-1624, Nov. 2026</a> (<a href="https://edworkingpapers.com/sites/default/files/ai26-1624.pdf" target="_blank" rel="noopener">PDF</a>)</>,
+          <><a href="https://siepr.stanford.edu/news/despite-falling-enrollment-public-schools-havent-downsized-according-stanford-research" target="_blank" rel="noopener">SIEPR, “Despite falling enrollment, public schools haven’t downsized,” Nov. 10, 2026</a></>,
+          <><a href="https://nces.ed.gov/programs/digest/d22/tables/dt22_216.95.asp" target="_blank" rel="noopener">NCES Digest of Education Statistics, Table 216.95</a> and <a href="https://nces.ed.gov/fastfacts/display.asp?id=619" target="_blank" rel="noopener">NCES Fast Facts: closed schools</a></>,
+        ]} />
+
+        <P><em>— TJ</em></P>
+
+      </article>
+    </Prose>
+  </Container>
+);
+
+// ==================== Footer ====================
+const Footer = () => (
+  <footer style={{ borderTop:'1px solid var(--ink)', marginTop:80 }}>
+    <Container>
+      <div style={{ padding:'48px 0 32px', display:'grid', gridTemplateColumns:'1fr 1fr', gap:24, fontFamily:'var(--mono)', fontSize:11, letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--muted)' }} className="cdfa-colophon">
+        <div>
+          <div style={{ color:'var(--ink)', marginBottom:6 }}>Colophon</div>
+          <div>Hosted on Github pages. Built with a mix of Claude and TJ.</div>
+        </div>
+        <div>
+          <div style={{ color:'var(--ink)', marginBottom:6 }}>License</div>
+          <div>All text, charts, and datasets are published under CC BY 4.0. Copy us, cite us, improve us. Corrections, at the bottom of every piece.</div>
+        </div>
+      </div>
+
+      <div style={{ borderTop:'1px solid var(--rule)', padding:'18px 0', display:'flex', justifyContent:'space-between', flexWrap:'wrap', gap:12, fontFamily:'var(--mono)', fontSize:11, letterSpacing:'0.12em', textTransform:'uppercase', color:'var(--muted)' }}>
+        <span>© 2013–2026 <a href="https://www.standardco.de" target="_blank" rel="noopener" style={{ color:'inherit', borderBottom:'1px solid currentColor', textDecoration:'none' }}>Standard Co</a> · All rights unreserved</span>
+      </div>
+    </Container>
+    <style>{`
+      @media (max-width: 820px){
+        .cdfa-colophon{ grid-template-columns: 1fr !important; }
+      }
+    `}</style>
+  </footer>
+);
+
+// ==================== App ====================
+function App() {
+  return (
+    <div>
+      <TopBar />
+      <PostHeader />
+      <PostHero />
+      <PostBody />
+      <Footer />
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
