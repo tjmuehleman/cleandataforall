@@ -222,6 +222,10 @@ const ArchiveShape = () => (
 
 // ==================== data.jsx ====================
 const DISPATCHES = [
+  { n: '223', date: 'December 3, 2026', read: '3 min', kind: 'Data Study',
+    title: 'Seven of 26 states were missing absenteeism data. The other 25 were never monitored.',
+    dek: 'Federal monitors checked 26 states’ report cards for chronic absenteeism data and found holes in seven. GAO rechecked those seven and two still had gaps. Then the Education Department suspended its most comprehensive monitoring.',
+    href: 'blog/seven-of-26-states-missing-absence-data.html', shape: 'dotgrid' },
   { n: '222', date: 'December 2, 2026', read: '3 min', kind: 'Data Study',
     title: 'New York City hit its class size target two years in a row. The fraction changed both times.',
     dek: 'NYC says 73.4% of classes are under the state caps, clearing a 70% target. On last year’s set of classes it’s 69.5%. And last year’s 64% was 59.5% before about 10,500 exempt classes left the denominator.',
@@ -1198,11 +1202,11 @@ const HeroLede = () => (
           <Small style={{ color:'var(--muted)' }}>Recent articles</Small>
           <ol style={{ margin:0, padding:0, listStyle:'none', fontFamily:'var(--body)', fontSize:17, lineHeight:1.6 }}>
             {[
+            ['Seven of 26 states were missing absenteeism data. The other 25 were never monitored.', 'blog/seven-of-26-states-missing-absence-data.html'],
             ['New York City hit its class size target two years in a row. The fraction changed both times.', 'blog/nyc-class-size-target-fraction-changed.html'],
             ['1,156 schools closed last year. The country has more schools than it did in 2019.', 'blog/closures-up-school-count-up-too.html'],
             ['The government resolved 7,072 civil rights complaints. Nobody can tell you how many fixed anything.', 'blog/ocr-7072-resolved-how-many-fixed-anything.html'],
             ['Everybody’s hotspot number is right. That’s the problem.', 'blog/hotspot-numbers-all-right-different-rows.html'],
-            ['FAFSA completion jumped eight points. Enrollment moved less than one.', 'blog/fafsa-up-eight-points-enrollment-flat.html'],
             ].map(([t,href],i)=>(
               <li key={i} style={{ borderBottom:'1px dotted var(--rule)' }}>
                 <a href={href} style={{ display:'flex', gap:12, padding:'8px 0', textDecoration:'none', color:'inherit' }}>
